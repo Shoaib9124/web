@@ -1,0 +1,30 @@
+<html>
+
+<body>
+
+<input type="text" id="para">
+<button onclick="incfont()">magnify</button>
+
+<p id="idk"></p>
+
+<script>
+
+let size = 16;
+
+function incfont(){
+
+    let text = document.getElementById("para").value;
+    let p = document.getElementById("idk");
+
+    size += 2;
+
+    p.style.fontSize = size + "px";
+    p.innerHTML = text;
+
+}
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <button onclick="displayDateTime()">Display Date and Time</button>
+    <p id="dateTime"></p>
+
+    <script>
+        function displayDateTime() {
+            var currentDate = new Date();
+            var day = currentDate.toLocaleString('en-us', {
+                weekday: 'long'
+            });
+            var date = currentDate.toLocaleDateString();
+            var time = currentDate.toLocaleTimeString();
+            document.getElementById("dateTime").innerText = "Today is " + day + ", " + date + " and the time is " + time;
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Voting Poll</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Plus Jakarta Sans',sans-serif;background:#f0f4ff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+  .card{background:#fff;border-radius:20px;padding:36px;width:420px;box-shadow:0 8px 40px #6c63ff11}
+  h1{font-size:1.5rem;font-weight:800;color:#111;margin-bottom:4px}
+  p.sub{font-size:.85rem;color:#999;margin-bottom:24px}
+  .opt{border:2px solid #eee;border-radius:12px;padding:14px 16px;margin-bottom:10px;cursor:pointer;transition:.2s;position:relative;overflow:hidden}
+  .opt:hover{border-color:#6c63ff;background:#f5f3ff}
+  .opt.voted{border-color:#6c63ff;cursor:default}
+  .opt .bar{position:absolute;top:0;left:0;height:100%;background:#6c63ff15;transition:width .8s cubic-bezier(.4,0,.2,1);width:0;border-radius:12px}
+  .opt .row{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+  .emoji{font-size:1.5rem}
+  .oname{font-weight:700;color:#222;flex:1}
+  .pct{font-size:.9rem;font-weight:700;color:#6c63ff}
+  .votes{font-size:.75rem;color:#aaa}
+  .total{font-size:.8rem;color:#aaa;margin-top:16px;text-align:center}
+  .total span{color:#6c63ff;font-weight:700}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>📊 Quick Poll</h1>
+  <p class="sub">Which language do you prefer for web dev?</p>
+  <div id="opts"></div>
+  <div class="total" id="tot">Total votes: <span>0</span></div>
+</div>
+<script>
+  const options=[
+    {name:"JavaScript",e:"🟡",votes:0},
+    {name:"TypeScript",e:"🔵",votes:0},
+    {name:"Python",e:"🐍",votes:0}
+  ];
+  let voted=false;
+  function render(){
+    const total=options.reduce((s,o)=>s+o.votes,0);
+    document.getElementById('opts').innerHTML=options.map((o,i)=>{
+      const pct=total?Math.round(o.votes/total*100):0;
+      return`<div class="opt${voted?' voted':''}" onclick="vote(${i})">
+        <div class="bar" style="width:${voted?pct:0}%"></div>
+        <div class="row">
+          <span class="emoji">${o.e}</span>
+          <span class="oname">${o.name}</span>
+          ${voted?`<span class="pct">${pct}%</span>`:''}
+        </div>
+        ${voted?`<div style="font-size:.75rem;color:#aaa;padding-left:44px;margin-top:4px">${o.votes} vote${o.votes!==1?'s':''}</div>`:''}
+      </div>`;
+    }).join('');
+    document.querySelector('#tot span').textContent=total;
+  }
+  function vote(i){if(voted)return;options[i].votes++;voted=true;render();}
+  render();
+</script>
+</body>
+</html>

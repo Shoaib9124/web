@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Catalogue</title>
+    <style>
+        /* General Page Styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f8;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+            margin: 0;
+        }
+
+        /* Container styling for shadow and layout */
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 80%;
+            max-width: 800px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 2px solid #3498db;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse; /* Removes double borders */
+            margin-top: 20px;
+            overflow: hidden; /* For rounded corners on the table */
+            border-radius: 8px;
+        }
+
+        /* Header Styling */
+        th {
+            background-color: #3498db; /* Nice Blue */
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        /* Cell Styling */
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.2s;
+        }
+
+        /* Zebra Striping for readability */
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        /* Hover Effect */
+        tr:hover td {
+            background-color: #e8f4fc;
+            color: #2c3e50;
+            cursor: default;
+        }
+
+        /* Price Column Specific Styling */
+        td:last-child {
+            font-weight: bold;
+            color: #27ae60; /* Green for money */
+        }
+
+        /* Responsive Design: Scroll on small screens */
+        @media (max-width: 600px) {
+            .container {
+                width: 95%;
+                padding: 10px;
+            }
+            table {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <center><h2>Book Catalogue</h2></center>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Book Name</th>
+                    <th>Author</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Clean Code</td>
+                    <td>Robert C. Martin</td>
+                    <td>₹450</td>
+                </tr>
+                <tr>
+                    <td>Let Us C</td>
+                    <td>Yashavant Kanetkar</td>
+                    <td>₹300</td>
+                </tr>
+                <tr>
+                    <td>The Pragmatic Programmer</td>
+                    <td>Andrew Hunt</td>
+                    <td>₹550</td>
+                </tr>
+                <tr>
+                    <td>Introduction to Algorithms</td>
+                    <td>Cormen & Leiserson</td>
+                    <td>₹890</td>
+                </tr>
+                <tr>
+                    <td>Head First Java</td>
+                    <td>Kathy Sierra</td>
+                    <td>₹620</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>

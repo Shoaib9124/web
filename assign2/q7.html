@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <button onclick="toggleView()">Toggle Paragrpah</button>
+    <p id="para" style="display: none">
+       Welcome to the digital nervous system of a sleep-deprived scholar,
+        where the coffee-to-code ratio is reaching critical mass and the CSS is held together by pure willpower and stolen Stack Overflow snippets. 
+        We are currently navigating a 404-error existence in a 200-OK world, 
+        oscillating between 'I am a literal God of Logic' and 'Why is there a semicolon on line 42?' 
+        like a binary strobe light. If you find any logic in the source code, please report it to the 
+        Department of Unexplained Phenomena immediately. Side effects of viewing this page may include 
+        sudden urges to automate your toaster, an irrational fear of missing brackets, and the realization 
+        that we are all just high-functioning algorithms running on organic hardware.
+         Proceed with curiosity; exit with a hard refresh.
+    </p>
+    <script>
+        const para = document.getElementById("para");
+        function toggleView() {
+            para.style.display = para.style.display === "block" ? "none" : "block";
+        }
+    </script></body></html>

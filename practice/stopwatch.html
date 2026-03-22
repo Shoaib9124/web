@@ -1,0 +1,43 @@
+<html>
+<body>
+
+<h2 id="time">0</h2>
+
+<button onclick="start()">Start</button>
+<button onclick="stop()">Stop</button>
+<button onclick="reset()">Reset</button>
+
+<script>
+
+let t = 0;
+let timer = null;
+
+// start
+function start(){
+
+    if(timer !== null) return; // prevent multiple intervals
+
+    timer = setInterval(function(){
+        t++;
+        document.getElementById("time").innerHTML = t;
+    }, 1000);
+}
+
+// stop
+function stop(){
+    clearInterval(timer);
+    timer = null;
+}
+
+// reset
+function reset(){
+    clearInterval(timer);
+    timer = null;
+    t = 0;
+    document.getElementById("time").innerHTML = t;
+}
+
+</script>
+
+</body>
+</html>

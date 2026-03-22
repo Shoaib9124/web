@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <button onclick="increaseCount()">Press</button>
+    <p id="para">button press count: 0</p>
+    <script>
+        let count = 0;
+        function increaseCount() {
+            count++;
+            const str = `button press count: ${count}`;
+            document.getElementById("para").innerHTML = str;
+        }
+    </script>
+</body></html>

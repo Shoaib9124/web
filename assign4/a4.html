@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Live Product Search</title>
+</head>
+
+<body>
+
+<h2>Product Inventory</h2>
+
+<label for="searchInput">Search:</label>
+<input type="text" id="searchInput" oninput="filterProducts()" placeholder="Type to search...">
+
+<ul id="productList">
+  <li class="product">Apple</li>
+  <li class="product">Banana</li>
+  <li class="product">Orange</li>
+  <li class="product">Mango</li>
+  <li class="product">Grapes</li>
+  <li class="product">Pineapple</li>
+  <li class="product">Strawberry</li>
+  <li class="product">Watermelon</li>
+  <li class="product">Peach</li>
+  <li class="product">Cherry</li>
+  <li class="product">Pear</li>
+  <li class="product">Kiwi</li>
+  <li class="product">Plum</li>
+  <li class="product">Blueberry</li>
+  <li class="product">Raspberry</li>
+</ul>
+
+<p id="noMessage" style="display: none; color: red;">No product found.</p>
+
+<script>
+function filterProducts() {
+
+  // 1. Get search text
+  var inputElement = document.getElementById("searchInput");
+  var searchText = inputElement.value.toLowerCase();
+
+  // 2. Get all products
+  var htmlElements = document.getElementsByClassName("product");
+  var allProducts = Array.from(htmlElements);
+
+  // 3. Hide all first
+  for (var i = 0; i < allProducts.length; i++) {
+    allProducts[i].style.display = "none";
+  }
+
+  // 4. Filter matching items
+  var matchedProducts = allProducts.filter(function(item) {
+    var itemText = item.textContent.toLowerCase();
+    return itemText.includes(searchText);
+  });
+
+  // 5. Show matched items
+  for (var j = 0; j < matchedProducts.length; j++) {
+    matchedProducts[j].style.display = "block";
+  }
+
+  // 6. Show/Hide message
+  var messageArea = document.getElementById("noMessage");
+
+  if (matchedProducts.length === 0) {
+    messageArea.style.display = "block";
+  } else {
+    messageArea.style.display = "none";
+  }
+}
+</script>
+
+</body>
+</html>

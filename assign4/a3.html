@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Expense Tracker</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'DM Sans',sans-serif;background:#f5f0e8;min-height:100vh;display:flex;align-items:center;justify-content:center}
+  .wrap{width:420px}
+  h1{font-size:2rem;font-weight:700;color:#1a1a2e;margin-bottom:4px}
+  .total-box{background:#1a1a2e;color:#fff;border-radius:12px;padding:20px;margin:16px 0;display:flex;align-items:center;justify-content:space-between}
+  .total-box .lbl{font-size:.85rem;opacity:.6;text-transform:uppercase;letter-spacing:1px}
+  .total-box .amt{font-size:2rem;font-weight:700;color:#f9c74f}
+  .form-row{display:flex;gap:8px;margin-bottom:20px}
+  input{flex:1;background:#fff;border:2px solid #e0d9cc;color:#1a1a2e;padding:11px 14px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:.2s}
+  input:focus{border-color:#1a1a2e}
+  input.amt{max-width:110px}
+  button{background:#1a1a2e;color:#f9c74f;border:none;padding:11px 18px;border-radius:10px;font-family:'DM Sans',sans-serif;font-weight:700;cursor:pointer}
+  button:hover{background:#2c2c54}
+  h3{font-size:.85rem;text-transform:uppercase;letter-spacing:1px;color:#888;margin-bottom:10px}
+  ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+  li{background:#fff;border-radius:10px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-left:4px solid #f9c74f}
+  li .name{font-size:.9rem;color:#1a1a2e;font-weight:500}
+  li .price{font-weight:700;color:#e63946}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>💸 Expenses</h1>
+  <div class="total-box">
+    <div><div class="lbl">Total Spent</div><div class="amt" id="total">₹0.00</div></div>
+    <span style="font-size:2.5rem">🧾</span>
+  </div>
+  <div class="form-row">
+    <input id="name" type="text" placeholder="Expense name">
+    <input id="amt" class="amt" type="number" placeholder="Amount" min="0">
+    <button onclick="addExp()">Add</button>
+  </div>
+  <h3>Last 5 Expenses</h3>
+  <ul id="list"></ul>
+</div>
+<script>
+  let exps=[];
+  function addExp(){
+    const n=document.getElementById('name').value.trim();
+    const a=parseFloat(document.getElementById('amt').value);
+    if(!n||isNaN(a)||a<=0)return;
+    exps.push({n,a});
+    document.getElementById('name').value='';
+    document.getElementById('amt').value='';
+    render();
+  }
+  function render(){
+    const total=exps.reduce((s,e)=>s+e.a,0);
+    document.getElementById('total').textContent='₹'+total.toFixed(2);
+    const last=exps.slice(-5).reverse();
+    document.getElementById('list').innerHTML=last.map(e=>`
+      <li><span class="name">${e.n}</span><span class="price">-₹${e.a.toFixed(2)}</span></li>`).join('');
+  }
+</script>
+</body>
+</html>

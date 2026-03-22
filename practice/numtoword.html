@@ -1,0 +1,45 @@
+<html>
+<body>
+
+<input type="number" id="num" placeholder="Enter 0-999">
+<button onclick="convert()">Convert</button>
+
+<p id="res"></p>
+
+<script>
+
+function convert(){
+
+    let n = +document.getElementById("num").value;
+
+    let ones = ["","one","two","three","four","five","six","seven","eight","nine",
+                "ten","eleven","twelve","thirteen","fourteen","fifteen",
+                "sixteen","seventeen","eighteen","nineteen"];
+
+    let tens = ["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+
+    let word = "";
+
+    // hundreds
+    if(n >= 100){
+        word += ones[Math.floor(n/100)] + " hundred ";
+        n = n % 100;
+    }
+
+    // 0–19
+    if(n < 20){
+        word += ones[n];
+    }
+    else{
+        word += tens[Math.floor(n/10)] + " ";
+        word += ones[n % 10];
+    }
+
+    document.getElementById("res").innerHTML = word;
+
+}
+
+</script>
+
+</body>
+</html>

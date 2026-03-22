@@ -1,0 +1,32 @@
+<html>
+
+    <body>
+
+        <input type="number" id="num">
+        <button onclick="square()">SQUARE</button>
+        <button onclick="cube()">CUBE</button>
+        <button onclick="even_odd()">EVEN/ODD</button>
+
+        <p id="result">res here</p>
+
+        <script>
+
+            function square(){
+                let x=document.getElementById("num").value;
+                result.innerHTML=x*x;
+            }
+            function cube(){
+                let x=document.getElementById("num").value;
+                result.innerHTML=x*x*x;
+            }
+            function even_odd(){
+                let x=document.getElementById("num").value;
+                if(x&1) result.innerHTML="its odd";
+                else result.innerHTML="its even";
+            }
+
+        </script>
+
+    </body>
+
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #74ebd5, #9face6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: #fff;
+            padding: 25px 35px;
+            width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 12px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 10px;
+            background: #5c7cfa;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #4a6cf7;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Registration Form</h2>
+
+    <form onsubmit="return validateForm()">
+
+        <label>First Name</label>
+        <input type="text" id="fname">
+        <div class="error" id="fnameError"></div>
+
+        <label>Last Name</label>
+        <input type="text" id="lname">
+        <div class="error" id="lnameError"></div>
+
+        <label>Password</label>
+        <input type="password" id="password">
+        <div class="error" id="passwordError"></div>
+
+        <label>Email ID</label>
+        <input type="text" id="email">
+        <div class="error" id="emailError"></div>
+
+        <label>Mobile Number</label>
+        <input type="text" id="mobile">
+        <div class="error" id="mobileError"></div>
+
+        <label>Address</label>
+        <textarea id="address" rows="3"></textarea>
+        <div class="error" id="addressError"></div>
+
+        <button type="submit">Register</button>
+    </form>
+</div>
+
+<script>
+function validateForm() {
+    let valid = true;
+
+    // Clear previous errors
+    document.querySelectorAll(".error").forEach(e => e.innerHTML = "");
+
+    let fname = document.getElementById("fname").value.trim();
+    let lname = document.getElementById("lname").value.trim();
+    let password = document.getElementById("password").value;
+    let email = document.getElementById("email").value.trim();
+    let mobile = document.getElementById("mobile").value.trim();
+    let address = document.getElementById("address").value.trim();
+
+    // First Name
+    let namePattern = /^[A-Za-z]{6,}$/;
+    if (!namePattern.test(fname)) {
+        document.getElementById("fnameError").innerHTML =
+            "First Name must contain only alphabets and minimum 6 characters";
+        valid = false;
+    }
+
+    // Last Name
+    if (lname === "") {
+        document.getElementById("lnameError").innerHTML =
+            "Last Name should not be empty";
+        valid = false;
+    }
+
+    // Password
+    if (password.length < 6) {
+        document.getElementById("passwordError").innerHTML =
+            "Password must be at least 6 characters long";
+        valid = false;
+    }
+
+    // Email
+    let emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    if (!emailPattern.test(email)) {
+        document.getElementById("emailError").innerHTML =
+            "Enter a valid email (name@domain.com)";
+        valid = false;
+    }
+
+    // Mobile Number
+    let mobilePattern = /^[0-9]{10}$/;
+    if (!mobilePattern.test(mobile)) {
+        document.getElementById("mobileError").innerHTML =
+            "Mobile number must contain exactly 10 digits";
+        valid = false;
+    }
+
+    // Address
+    if (address === "") {
+        document.getElementById("addressError").innerHTML =
+            "Address should not be empty";
+        valid = false;
+    }
+
+    return valid;
+}
+</script>
+
+</body>
+</html>

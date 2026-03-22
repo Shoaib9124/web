@@ -1,0 +1,34 @@
+<html>
+<body>
+
+<input type="text" id="num">
+<button onclick="check()">submit</button>
+
+<p id="para"></p>
+
+<script>
+
+function check(){
+
+    let inp = document.getElementById("num").value;
+    let para = document.getElementById("para");
+
+    if(inp === ""){
+        para.innerHTML = "error empty";
+    } 
+    else if(inp.length < 10){
+        para.innerHTML = "too small";
+    }
+    else if(!inp.includes("@")){
+        para.innerHTML = "must contain @";
+    }
+    else{
+        para.innerHTML = "valid ✅";
+    }
+
+}
+
+</script>
+
+</body>
+</html>

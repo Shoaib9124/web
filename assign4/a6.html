@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login Form Validation</title>
+</head>
+
+<body>
+
+<h2>Login to Your Account</h2>
+
+<form id="loginForm">
+  <label for="username">Username:</label>
+  <input type="text" id="username"><br><br>
+
+  <label for="email">Email Address:</label>
+  <input type="text" id="email"><br><br>
+
+  <label for="password">Password:</label>
+  <input type="password" id="password"><br><br>
+
+  <button type="submit">Login</button>
+</form>
+
+<p id="formMessage"></p>
+
+<script>
+// Target the form and listen for submit
+document.getElementById("loginForm").addEventListener("submit", function(event) {
+
+  // 1. Stop page refresh
+  event.preventDefault();
+
+  // 2. Get input values
+  var username = document.getElementById("username").value;
+  var email = document.getElementById("email").value;
+  var password = document.getElementById("password").value;
+  var messageBox = document.getElementById("formMessage");
+
+  // 3. Email regex
+  var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  // 4. Validation checks
+  if (username.length < 5) {
+    messageBox.textContent = "Error: Username must be at least 5 characters long.";
+    messageBox.style.color = "red";
+
+  } else if (!emailRegex.test(email)) {
+    messageBox.textContent = "Error: Please enter a valid email address.";
+    messageBox.style.color = "red";
+
+  } else if (password.length < 8) {
+    messageBox.textContent = "Error: Password must be at least 8 characters long.";
+    messageBox.style.color = "red";
+
+  } else {
+    messageBox.textContent = "Success! Form is valid and ready to be submitted.";
+    messageBox.style.color = "green";
+  }
+
+});
+</script>
+
+</body>
+</html>

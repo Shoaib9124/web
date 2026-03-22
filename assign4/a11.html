@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Font Size Toggle</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Source Sans 3',sans-serif;background:#fff9f0;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:40px 20px}
+  .controls{display:flex;align-items:center;gap:12px;background:#fff;border-radius:50px;padding:10px 20px;box-shadow:0 4px 20px #0001;margin-bottom:40px;position:sticky;top:20px;z-index:10}
+  .controls span{font-size:.8rem;color:#999;letter-spacing:1px;text-transform:uppercase}
+  .size-label{font-size:.9rem;font-weight:700;color:#c0392b;min-width:40px;text-align:center}
+  button{width:36px;height:36px;border-radius:50%;border:2px solid #e8e0d5;background:#fff9f0;cursor:pointer;font-size:1.1rem;font-weight:700;color:#333;transition:.2s;display:flex;align-items:center;justify-content:center}
+  button:hover{background:#c0392b;color:#fff;border-color:#c0392b}
+  button:disabled{opacity:.3;cursor:not-allowed}
+  .save-btn{padding:8px 16px;width:auto;border-radius:20px;font-size:.8rem;font-weight:600;letter-spacing:.5px;white-space:nowrap}
+  .article{max-width:620px;font-family:'Merriweather',serif;color:#2c2c2c;line-height:1.8;transition:font-size .3s}
+  h2{font-size:1.6em;margin-bottom:20px;color:#111;line-height:1.3}
+  p{margin-bottom:16px;color:#444}
+  .badge{display:inline-block;font-size:.65rem;background:#c0392b;color:#fff;border-radius:4px;padding:2px 8px;font-family:'Source Sans 3',sans-serif;margin-bottom:20px;letter-spacing:1px;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="controls">
+  <span>Font</span>
+  <button onclick="change(-1)" id="dec">A−</button>
+  <span class="size-label" id="lbl">16px</span>
+  <button onclick="change(1)" id="inc">A+</button>
+  <button class="save-btn" onclick="save()">💾 Save</button>
+</div>
+<article class="article" id="article">
+  <div class="badge">Featured Article</div>
+  <h2>The Art of Reading: Why Books Still Matter in the Digital Age</h2>
+  <p>In an era of endless scrolling and bite-sized content, the humble book endures. There is something irreplaceable about sitting down with a physical volume — the weight of it in your hands, the smell of old paper, the singular focus it demands.</p>
+  <p>Research consistently shows that deep reading — the kind that requires sustained attention — builds empathy, improves comprehension, and strengthens analytical thinking. Unlike the fragmented experience of social media, a good book pulls you into a narrative world where cause and effect play out over hundreds of pages.</p>
+  <p>Whether it's fiction, philosophy, or science, the habit of reading shapes how we think, argue, and imagine. The font size of these words may change, but their meaning stays the same. Try resizing — your preferences are remembered across page reloads.</p>
+</article>
+<script>
+  let size=parseInt(localStorage.getItem('fontSize'))||16;
+  function apply(){
+    document.getElementById('article').style.fontSize=size+'px';
+    document.getElementById('lbl').textContent=size+'px';
+    document.getElementById('dec').disabled=size<=12;
+    document.getElementById('inc').disabled=size>=28;
+  }
+  function change(d){size=Math.min(28,Math.max(12,size+d));apply();}
+  function save(){localStorage.setItem('fontSize',size);document.getElementById('lbl').textContent=size+'px ✓';}
+  apply();
+</script>
+</body>
+</html>

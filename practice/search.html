@@ -1,0 +1,36 @@
+<html>
+<body>
+
+<input type="text" id="search" onkeyup="filterList()" placeholder="Search...">
+
+<ul id="list">
+    <li>Apple</li>
+    <li>Banana</li>
+    <li>Mango</li>
+    <li>Orange</li>
+    <li>Grapes</li>
+</ul>
+
+<script>
+
+function filterList(){
+
+    let input = document.getElementById("search").value.toLowerCase();
+    let items = document.getElementById("list").getElementsByTagName("li");
+
+    for(let i = 0; i < items.length; i++){
+
+        let text = items[i].innerHTML.toLowerCase();
+
+        if(text.includes(input)){
+            items[i].style.display = "";
+        } else {
+            items[i].style.display = "none";
+        }
+    }
+}
+
+</script>
+
+</body>
+</html>

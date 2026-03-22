@@ -1,0 +1,34 @@
+<html>
+
+
+    <body>
+
+        <input type="text" id="name">
+        <button onclick="check()" id="btn">register</button>
+
+        <p id="msg"></p>
+
+
+        <script>
+            
+
+            function check(){
+                let x=document.getElementById("name").value;
+            if(x=="") alert("put some");
+            else{
+
+                let y=document.getElementById("msg");
+                y.style.color="green";
+                y.innerHTML="valid!";
+
+            }
+        }
+
+
+        </script>
+
+
+
+    </body>
+
+</html>

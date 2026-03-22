@@ -1,0 +1,42 @@
+
+<html>
+
+    <body>
+
+        <button onclick="doit()">Submit</button>
+        <input type="text" id="para"></p>
+        <p id="res1"></p>
+        <p id="res2"></p>
+
+        <script>
+
+            function doit(){
+
+                let p=document.getElementById("para");
+                let text=p.value;
+                let n=text.length;
+
+                let p2=text.toUpperCase();
+
+                let res1=document.getElementById("res1");
+                
+                res1.innerHTML="characters: "+n;
+                
+
+                let res2=document.getElementById("res2");
+
+                res2.innerHTML=p2;
+
+            }
+
+
+        </script>
+
+
+
+    </body>
+
+
+
+
+</html>

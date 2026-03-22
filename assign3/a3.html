@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Time Table</title>
+    <style>
+        /* 1. General Layout */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #333;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #009879;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        /* 2. Table Container (Card Style) */
+        .table-container {
+            width: 95%;
+            max-width: 1200px; /* Makes it wide but not too stretched on huge screens */
+            background-color: #ffffff;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+            border-radius: 10px;
+            overflow: hidden; /* Ensures rounded corners clip the content */
+        }
+
+        /* 3. Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px; /* Ensures it doesn't squish too much on mobile */
+        }
+
+        /* Header Row */
+        thead tr {
+            background-color: #009879; /* Modern Teal Color */
+            color: #ffffff;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        th, td {
+            padding: 15px 20px;
+        }
+
+        /* Header Cells */
+        th {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Body Cells */
+        td {
+            border-bottom: 1px solid #dddddd;
+            color: #444;
+            vertical-align: top; /* Aligns text to top if content varies in height */
+        }
+
+        /* Subject Title Styling */
+        .subject {
+            font-weight: bold;
+            font-size: 1rem;
+            color: #2c3e50;
+            display: block;
+        }
+
+        /* Detail (Room/Prof) Styling */
+        .detail {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+            margin-top: 4px;
+        }
+
+        /* 4. Zebra Striping & Hover Effects */
+        tbody tr:nth-of-type(even) {
+            background-color: #f3f3f3;
+        }
+
+        tbody tr:last-of-type {
+            border-bottom: 2px solid #009879;
+        }
+
+        tbody tr:hover {
+            background-color: #e8f8f5;
+            cursor: default;
+            transition: background-color 0.2s ease-in-out;
+        }
+
+        /* 5. Special Styling for Day Column & Lunch */
+        .day-col {
+            font-weight: bold;
+            color: #009879;
+            background-color: #fff !important; /* Keep day column white */
+            border-right: 2px solid #eee;
+        }
+
+        .lunch-col {
+            background-color: #e0e0e0;
+            text-align: center;
+            writing-mode: vertical-rl; /* Vertical Text */
+            text-orientation: mixed;
+            font-weight: bold;
+            color: #555;
+            letter-spacing: 3px;
+            width: 50px;
+        }
+        
+        /* Tag styling for Labs */
+        .tag-lab {
+            background-color: #ffeba7;
+            color: #8a6d3b;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h2>Semester 6 - Weekly Schedule</h2>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Day</th>
+                    <th>Period 1 <br><small>09:00 - 10:00</small></th>
+                    <th>Period 2 <br><small>10:00 - 11:00</small></th>
+                    <th>Break <br><small>11:00</small></th>
+                    <th>Period 3 <br><small>11:30 - 12:30</small></th>
+                    <th>Period 4 <br><small>12:30 - 01:30</small></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="day-col">Monday</td>
+                    <td>
+                        <span class="subject">Mathematics IV</span>
+                        <div class="detail">Dr. Alan (Rm 301)</div>
+                    </td>
+                    <td>
+                        <span class="subject">Operating Systems</span>
+                        <div class="detail">Prof. Linus (Rm 302)</div>
+                    </td>
+                    <td rowspan="5" class="lunch-col">LUNCH</td>
+                    <td>
+                        <span class="subject">DBMS</span>
+                        <div class="detail">Dr. Codd (Rm 105)</div>
+                    </td>
+                    <td>
+                        <span class="subject">Library</span>
+                        <div class="detail">Self Study</div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="day-col">Tuesday</td>
+                    <td>
+                        <span class="subject">Computer Networks</span>
+                        <div class="detail">Prof. Tanenbaum (Rm 204)</div>
+                    </td>
+                    <td>
+                        <span class="subject">Java Programming</span>
+                        <div class="detail">Dr. Gosling (Rm 204)</div>
+                    </td>
+                    <td colspan="2">
+                        <span class="subject">DBMS Laboratory <span class="tag-lab">LAB</span></span>
+                        <div class="detail">Comp Lab 2 (3 Hours)</div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="day-col">Wednesday</td>
+                    <td>
+                        <span class="subject">Data Structures</span>
+                        <div class="detail">Prof. Knuth (Rm 301)</div>
+                    </td>
+                    <td>
+                        <span class="subject">Mathematics IV</span>
+                        <div class="detail">Dr. Alan (Rm 301)</div>
+                    </td>
+                    <td>
+                        <span class="subject">Software Eng.</span>
+                        <div class="detail">Prof. Brooks (Rm 102)</div>
+                    </td>
+                    <td>
+                        <span class="subject">Operating Systems</span>
+                        <div class="detail">Prof. Linus (Rm 302)</div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="day-col">Thursday</td>
+                    <td colspan="2">
+                        <span class="subject">Java Laboratory <span class="tag-lab">LAB</span></span>
+                        <div class="detail">Comp Lab 1 (3 Hours)</div>
+                    </td>
+                    <td>
+                        <span class="subject">Computer Networks</span>
+                        <div class="detail">Prof. Tanenbaum (Rm 204)</div>
+                    </td>
+                    <td>
+                        <span class="subject">Sports / ECA</span>
+                        <div class="detail">Ground</div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="day-col">Friday</td>
+                    <td>
+                        <span class="subject">Web Technology</span>
+                        <div class="detail">Prof. Berners (Rm 404)</div>
+                    </td>
+                    <td>
+                        <span class="subject">DBMS</span>
+                        <div class="detail">Dr. Codd (Rm 105)</div>
+                    </td>
+                    <td>
+                        <span class="subject">Operating Systems</span>
+                        <div class="detail">Prof. Linus (Rm 302)</div>
+                    </td>
+                    <td>
+                        <span class="subject">Mentor Session</span>
+                        <div class="detail">Staff Room</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>

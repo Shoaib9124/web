@@ -1,0 +1,12 @@
+[
+  { "id": 1, "name": "Wireless Headphones", "category": "electronics", "price": 69.99, "rating": 4.5 },
+  { "id": 2, "name": "Running Shoes", "category": "footwear", "price": 79.99, "rating": 4.2 },
+  { "id": 3, "name": "Coffee Mug", "category": "kitchen", "price": 12.99, "rating": 4.8 },
+  { "id": 4, "name": "Laptop Stand", "category": "electronics", "price": 34.99, "rating": 4.1 },
+  { "id": 5, "name": "Yoga Mat", "category": "fitness", "price": 25.00, "rating": 4.6 },
+  { "id": 6, "name": "Backpack", "category": "bags", "price": 55.00, "rating": 3.9 },
+  { "id": 7, "name": "Water Bottle", "category": "kitchen", "price": 18.50, "rating": 4.7 },
+  { "id": 8, "name": "Bluetooth Speaker", "category": "electronics", "price": 39.99, "rating": 4.3 },
+  { "id": 9, "name": "Sneakers", "category": "footwear", "price": 65.00, "rating": 4.0 },
+  { "id": 10, "name": "Resistance Bands", "category": "fitness", "price": 15.99, "rating": 4.4 }
+]

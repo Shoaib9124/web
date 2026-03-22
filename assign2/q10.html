@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Q10</title>
+    <style>
+        body {font-family: Arial;
+            text-align: center;
+            margin-top: 50px;}
+        
+        button {padding: 6px 12px;}
+    </style></head>
+<body>
+    <button onclick="toggleParagraph()">Toggle Paragrpah</button>
+    <p id="para" class="one"></p>
+    <script>
+        const p1 = "This is Paragraph one, with color green";
+        const p2 = "This is paragraph two, with color red";
+        const para = document.getElementById("para");
+        para.innerHTML = p1;
+        para.style.color = "green";
+        function toggleParagraph() {
+            if (para.classList.contains('one')) {
+                para.classList.remove('one');
+                para.classList.add('two');
+                para.innerHTML = p2;
+                para.style.color = "red";
+            } else {
+                para.classList.remove('two');
+                para.classList.add('one');
+                para.innerHTML = p1;
+                para.style.color = "green";
+            }}
+    </script></body></html>

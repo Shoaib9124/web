@@ -1,0 +1,26 @@
+<html>
+<body>
+
+    <input type="number" id="num">
+    <button onclick="getRev()">Find reverse</button>
+    <p id="result"></p>
+
+    <script>
+
+        function getRev(){
+
+            let ans=0;
+            let n=+document.getElementById("num").value;
+            while(n>0){
+                ans=ans*10+(n%10);
+                n=Math.floor(n/10);
+            }
+            result.innerHTML=ans;
+        }
+
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,33 @@
+<html>
+<body>
+
+<h2>To Do List</h2>
+
+<input type="text" id="task" placeholder="Enter task">
+<button onclick="add()">Add</button>
+
+<ul id="list"></ul>
+
+<script>
+
+function add(){
+
+    let t = document.getElementById("task").value;
+
+    if(t === ""){
+        alert("enter task");
+        return;
+    }
+
+    let li = document.createElement("li");
+    li.innerHTML = t + " <button onclick='this.parentElement.remove()'>❌</button>";
+
+    document.getElementById("list").appendChild(li);
+
+    document.getElementById("task").value = ""; // clear input
+}
+
+</script>
+
+</body>
+</html>

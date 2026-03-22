@@ -1,0 +1,43 @@
+<html>
+<body>
+
+<input type="number" id="n1" placeholder="sub1">
+<input type="number" id="n2">
+<input type="number" id="n3">
+
+<button onclick="getavg()">show res</button>
+
+<p id="total"></p>
+<p id="avg"></p>
+<p id="pf"></p>
+<p id="grade"></p>
+
+<script>
+
+function getavg(){
+
+    let x = +document.getElementById("n1").value;
+    let y = +document.getElementById("n2").value;
+    let z = +document.getElementById("n3").value;
+    
+    let r = x + y + z;
+
+    document.getElementById("total").innerHTML = r;
+    document.getElementById("avg").innerHTML = r / 3;
+
+    if(r > 200 && x > 20 && y > 20 && z > 20)
+        document.getElementById("pf").innerHTML = "passed";
+    else
+        document.getElementById("pf").innerHTML = "failed";
+
+    let grade = document.getElementById("grade");
+
+    if(r > 280) grade.innerHTML = "A";
+    else if(r > 250) grade.innerHTML = "B";
+    else if(r > 200) grade.innerHTML = "C";
+}
+
+</script>
+
+</body>
+</html>

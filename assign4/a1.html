@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Task Manager</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Syne',sans-serif;background:#0f0f0f;color:#f0f0f0;min-height:100vh;display:flex;align-items:center;justify-content:center}
+  .wrap{width:420px;padding:20px}
+  h1{font-size:2rem;font-weight:800;letter-spacing:-1px;color:#c8ff00;margin-bottom:4px}
+  .pending{font-size:.85rem;color:#666;margin-bottom:20px}
+  .pending span{color:#c8ff00;font-weight:700}
+  .input-row{display:flex;gap:8px;margin-bottom:20px}
+  input{flex:1;background:#1a1a1a;border:1px solid #2a2a2a;color:#f0f0f0;padding:12px 14px;border-radius:8px;font-family:'Syne',sans-serif;font-size:.9rem;outline:none}
+  input:focus{border-color:#c8ff00}
+  button.add{background:#c8ff00;color:#0f0f0f;border:none;padding:12px 18px;border-radius:8px;font-family:'Syne',sans-serif;font-weight:700;cursor:pointer;white-space:nowrap}
+  button.add:hover{background:#b0e600}
+  ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+  li{display:flex;align-items:center;gap:10px;background:#1a1a1a;border:1px solid #222;border-radius:8px;padding:12px 14px;transition:.2s}
+  li.done span{text-decoration:line-through;color:#444}
+  li span{flex:1;font-size:.9rem;cursor:pointer}
+  .del{background:none;border:none;color:#444;cursor:pointer;font-size:1rem;padding:0 2px;transition:.2s}
+  .del:hover{color:#ff4444}
+  .chk{width:18px;height:18px;border-radius:4px;border:2px solid #333;cursor:pointer;appearance:none;background:#111;flex-shrink:0;transition:.2s}
+  .chk:checked{background:#c8ff00;border-color:#c8ff00}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Tasks</h1>
+  <p class="pending">Pending: <span id="count">0</span></p>
+  <div class="input-row">
+    <input id="inp" type="text" placeholder="Add a new task…" onkeydown="if(event.key==='Enter')add()">
+    <button class="add" onclick="add()">+ Add</button>
+  </div>
+  <ul id="list"></ul>
+</div>
+<script>
+  let tasks=[];
+  function add(){
+    const v=document.getElementById('inp').value.trim();
+    if(!v)return;
+    tasks.push({text:v,done:false,id:Date.now()});
+    document.getElementById('inp').value='';
+    render();
+  }
+  function toggle(id){tasks=tasks.map(t=>t.id===id?{...t,done:!t.done}:t);render();}
+  function del(id){tasks=tasks.filter(t=>t.id!==id);render();}
+  function render(){
+    const ul=document.getElementById('list');
+    ul.innerHTML='';
+    tasks.forEach(t=>{
+      const li=document.createElement('li');
+      if(t.done)li.classList.add('done');
+      li.innerHTML=`<input class="chk" type="checkbox" ${t.done?'checked':''} onchange="toggle(${t.id})">
+        <span onclick="toggle(${t.id})">${t.text}</span>
+        <button class="del" onclick="del(${t.id})">✕</button>`;
+      ul.appendChild(li);
+    });
+    document.getElementById('count').textContent=tasks.filter(t=>!t.done).length;
+  }
+</script>
+</body>
+</html>

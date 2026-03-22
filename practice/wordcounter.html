@@ -1,0 +1,26 @@
+<html>
+<body>
+
+<textarea id="text" oninput="countWords()" placeholder="Type here..."></textarea>
+
+<p id="res"></p>
+
+<script>
+
+function countWords(){
+
+    let t = document.getElementById("text").value.trim();
+
+    if(t === ""){
+        document.getElementById("res").innerHTML = "Words: 0";
+        return;
+    }
+
+    let words = t.split(/\s+/);
+    document.getElementById("res").innerHTML = "Words: " + words.length;
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<html>
+<body>
+
+<h3>PIN Generator</h3>
+
+<button onclick="generate()">Generate PIN</button>
+<p id="pin"></p>
+
+<input type="number" id="user" placeholder="Enter PIN">
+<button onclick="verify()">Verify</button>
+
+<p id="msg"></p>
+
+<script>
+
+let realPin = "";
+let attempts = 3;
+
+// generate random 4-digit pin
+function generate(){
+    realPin = Math.floor(1000 + Math.random() * 9000);
+    document.getElementById("pin").innerHTML = "PIN: " + realPin;
+    attempts = 3; // reset attempts
+}
+
+// verify pin
+function verify(){
+
+    let userPin = document.getElementById("user").value;
+    let msg = document.getElementById("msg");
+
+    if(attempts <= 0){
+        msg.innerHTML = "❌ No attempts left";
+        return;
+    }
+
+    if(userPin == realPin){
+        msg.innerHTML = "✅ Correct PIN";
+    } else {
+        attempts--;
+        msg.innerHTML = "❌ Wrong PIN | Attempts left: " + attempts;
+    }
+}
+
+</script>
+
+</body>
+</html>

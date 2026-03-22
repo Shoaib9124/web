@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Styles & Links Demo</title>
+    <style>
+        /* A) DIFFERENT FONT STYLES */
+        body {
+            /* Sans-serif for main text */
+            font-family: 'Verdana', 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+        }
+
+        h1, h2 {
+            /* Serif for headings */
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-style: italic;
+            color: #333;
+        }
+
+        .code-font {
+            /* Monospace for code snippets */
+            font-family: 'Courier New', monospace;
+            background: #e0e0e0;
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+
+        /* B) CONTROL IMAGE REPETITION */
+        
+        /* 1. background-repeat: repeat (Creates a pattern) */
+        .pattern-section {
+            width: 100%;
+            height: 150px;
+            border-bottom: 2px solid #333;
+            
+            /* A simple diagonal stripe pattern embedded as data URI */
+            background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAAIklEQVQIW2NkQAKrVq36zwjjgzjIHFBMkUFycvJ/XrAMPwAAqNwcecVPkZAAAAAASUVORK5CYII=');
+            
+            /* The property requested */
+            background-repeat: repeat; 
+        }
+
+        /* 2. background-repeat: no-repeat (Single image) */
+        .header-logo {
+            height: 120px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #ccc;
+            padding: 20px;
+            
+            /* A simple 'User' icon embedded as data URI */
+            background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAABmJLR0QA/wD/AP+gvaeTAAAAbklEQVRoge3ZwQmAAAzF0Izg6lQO4zpOYR2X0F70UIqQQK7cv74hCXiQd6skf2g12WJ72CY72CY72CY72CY72CY72CY72CY72CY72CY72CY72CY72CY72CY72CY72CY72CY72CY72CY72CY72CY72H4zF/l7IwJ7y/1ZAAAAAElFTkSuQmCC');
+            
+            /* The property requested */
+            background-repeat: no-repeat;
+            background-position: center left; /* Positioned to the left */
+            background-size: 50px 50px;
+            
+            /* Pushing text to the right of the image */
+            padding-left: 80px; 
+            display: flex;
+            align-items: center;
+        }
+
+        /* Container for content */
+        .content {
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            min-height: 400px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* C) DEFINE STYLES FOR LINKS */
+        
+        /* 1. Unvisited Link */
+        .demo-links a:link {
+            color: #1a73e8; /* Standard Blue */
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* 2. Visited Link */
+        .demo-links a:visited {
+            color: #6a1b9a; /* Purple */
+        }
+
+        /* 3. Hover State (Mouse over) */
+        .demo-links a:hover {
+            color: #d32f2f; /* Red */
+            text-decoration: underline;
+            font-size: 1.1rem; /* Slight size increase */
+            background-color: #ffebee;
+        }
+
+        /* 4. Active State (Mouse click held down) */
+        .demo-links a:active {
+            color: #ff6d00; /* Orange */
+            position: relative;
+            top: 2px; /* Moves down slightly to simulate a button press */
+        }
+
+        /* D) CUSTOMIZED CURSORS FOR LINKS */
+        
+        .cursor-help {
+            cursor: help; /* Shows a question mark */
+        }
+
+        .cursor-wait {
+            cursor: wait; /* Shows a loading spinner/hourglass */
+        }
+
+        .cursor-crosshair {
+            cursor: crosshair; /* Shows a + sign */
+        }
+        
+        .cursor-zoom {
+            cursor: zoom-in; /* Shows a magnifying glass */
+        }
+
+        /* List Styling */
+        ul.demo-links {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        ul.demo-links li {
+            margin: 15px 0;
+            padding: 10px;
+            border: 1px dashed #ccc;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header-logo">
+        <div>
+            <h1>CSS Design Resources</h1>
+            <p>Demonstrating Fonts, Backgrounds, and Links.</p>
+        </div>
+    </div>
+
+    <div class="pattern-section">
+        <h2 style="text-align: center; padding-top: 50px; color: white; text-shadow: 1px 1px 2px black;">
+            Background Pattern (Repeat)
+        </h2>
+    </div>
+
+    <div class="content">
+        <h2>Link States & Custom Cursors</h2>
+        <p>Hover over the links below to see the <span class="code-font">:hover</span> and <span class="code-font">:active</span> effects. Notice how the cursor changes for each specific link.</p>
+
+        <ul class="demo-links">
+            <li>
+                <a href="#standard">Standard Link</a> 
+                (Cursor: Default Pointer)
+            </li>
+            
+            <li>
+                <a href="#help" class="cursor-help">Get Help & Support</a> 
+                (Cursor: <span class="code-font">help</span>)
+            </li>
+            
+            <li>
+                <a href="#loading" class="cursor-wait">Load Heavy Resources</a> 
+                (Cursor: <span class="code-font">wait</span>)
+            </li>
+
+            <li>
+                <a href="#target" class="cursor-crosshair">Select Target Area</a> 
+                (Cursor: <span class="code-font">crosshair</span>)
+            </li>
+
+             <li>
+                <a href="#zoom" class="cursor-zoom">View Image Details</a> 
+                (Cursor: <span class="code-font">zoom-in</span>)
+            </li>
+        </ul>
+
+        <br>
+        <p style="font-style: italic; color: #666; font-size: 0.9em;">
+            Note: Once you click a link, it will turn purple (the <code>:visited</code> state). To reset this, you can clear your browser history for this page.
+        </p>
+    </div><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JUCC</title>
+<style>
+:root{--p:#00ff88;--s:#00b8d4;--bg:#121212;--card:#1e1e1e;--t:#f0f0f0}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Consolas','Courier New',monospace}
+body{background:var(--bg);color:var(--t);line-height:1.6}
+header{background:rgba(30,30,30,.95);box-shadow:0 4px 20px rgba(0,255,136,.1);position:sticky;top:0}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1rem 5%;max-width:1200px;margin:auto}
+.logo{font-size:1.8rem;font-weight:bold;color:var(--p);text-shadow:0 0 10px rgba(0,255,136,.5)}
+.nav-links{list-style:none;display:flex;gap:25px}
+.nav-links a{text-decoration:none;color:var(--t);font-size:1.1rem}
+.nav-links a:hover{color:var(--p)}
+
+.hero{background:linear-gradient(135deg,#1a1a1a,#0d0d0d);padding:100px 5%;text-align:center;min-height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.hero h1{font-size:3.5rem;margin-bottom:20px}
+.hero span{color:var(--p)}
+.hero p{font-size:1.2rem;max-width:700px;margin-bottom:40px;color:#ccc}
+
+.btn{padding:15px 40px;background:transparent;color:var(--p);border:2px solid var(--p);font-size:1.1rem;cursor:pointer;border-radius:5px}
+.btn:hover{background:var(--p);color:#000;box-shadow:0 0 20px var(--p);transform:translateY(-3px)}
+
+.domains{padding:80px 5%;max-width:1200px;margin:auto}
+.section-title{text-align:center;font-size:2.5rem;margin-bottom:60px;border-bottom:2px solid var(--s);display:inline-block;padding-bottom:10px}
+
+.card-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px}
+.card{background:var(--card);padding:30px;border-radius:12px;border:1px solid #333;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.card:hover{transform:scale(1.05);border-color:var(--s)}
+.card h3{color:var(--s);margin-bottom:15px;font-size:1.5rem}
+
+footer{background:#0a0a0a;color:#888;text-align:center;padding:40px 0;margin-top:80px;border-top:1px solid #333}
+
+@media(max-width:768px){.hero h1{font-size:2.2rem}.nav-links{display:none}}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<div class="logo">&lt;JUCC /&gt;</div>
+<ul class="nav-links">
+<li><a href="#">Home</a></li>
+<li><a href="#activities">Domains</a></li>
+<li><a href="#events">Events</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Code. Compile. <span>Conquer.</span></h1>
+<p>Welcome to Jadavpur University Coding Club. Build the future with us.</p>
+<button class="btn" onclick="joinClub()">Join</button>
+</section>
+
+<section id="activities" class="domains">
+<div style="text-align:center"><h2 class="section-title">Our Domains</h2></div>
+
+<div class="card-container">
+<div class="card"><h3>Competitive Programming</h3><p>Practice DSA & contests like ICPC.</p></div>
+<div class="card"><h3>Web & App Dev</h3><p>Build apps using MERN & Flutter.</p></div>
+<div class="card"><h3>Machine Learning</h3><p>Work on AI & data science projects.</p></div>
+</div>
+</section>
+
+<footer>
+<p>Made with &lt;3 by JUCC Team</p>
+<p>&copy; 2026 JUCC</p>
+</footer>
+
+<script>
+function joinClub(){
+let name=prompt("Enter your name:");
+if(name) alert("Welcome "+name+"!");
+else alert("Registration cancelled.");
+}
+</script>
+
+</body>
+</html>
+
+</body>
+</html>

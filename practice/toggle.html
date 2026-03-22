@@ -1,0 +1,26 @@
+<html>
+<body>
+
+<button onclick="togglePara()" id="btn">Show</button>
+
+<p id="para" style="display:none;">
+  This is a hidden paragraph 👀
+</p>
+
+<script>
+function togglePara() {
+    let p = document.getElementById("para");
+    let btn = document.getElementById("btn");
+
+    if (p.style.display === "none") {
+        p.style.display = "block";
+        btn.innerHTML = "Hide";
+    } else {
+        p.style.display = "none";
+        btn.innerHTML = "Show";
+    }
+}
+</script>
+
+</body>
+</html>

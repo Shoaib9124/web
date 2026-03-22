@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PIN Verifier</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Space Mono',monospace;background:#1a0533;min-height:100vh;display:flex;align-items:center;justify-content:center}
+  .card{background:#2a0845;border:1px solid #5a1a8a;border-radius:16px;padding:36px;width:360px;text-align:center}
+  h1{color:#e040fb;font-size:1.4rem;margin-bottom:24px;letter-spacing:2px;text-transform:uppercase}
+  .pin-box{font-size:3rem;font-weight:700;letter-spacing:12px;color:#fff;background:#12012a;border-radius:12px;padding:20px;margin-bottom:20px;min-height:80px;display:flex;align-items:center;justify-content:center}
+  button{background:linear-gradient(135deg,#e040fb,#7c4dff);color:#fff;border:none;padding:12px 28px;border-radius:8px;font-family:'Space Mono',monospace;font-size:.85rem;cursor:pointer;margin:6px;transition:.2s}
+  button:hover{opacity:.85}
+  button:disabled{opacity:.3;cursor:not-allowed}
+  input{width:100%;background:#12012a;border:2px solid #5a1a8a;color:#fff;padding:12px;border-radius:8px;font-family:'Space Mono',monospace;font-size:1.2rem;text-align:center;letter-spacing:8px;margin:14px 0;outline:none}
+  input:focus{border-color:#e040fb}
+  .msg{font-size:.85rem;margin-top:12px;min-height:20px}
+  .ok{color:#69f0ae}.err{color:#ff5252}.warn{color:#ffeb3b}
+  .att{color:#aaa;font-size:.8rem;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>🔐 PIN Lock</h1>
+  <div class="pin-box" id="pinDisplay">----</div>
+  <button onclick="genPin()">Generate PIN</button>
+  <input id="guess" maxlength="4" placeholder="Enter PIN" type="password">
+  <button id="vBtn" onclick="verify()" disabled>Verify</button>
+  <div class="msg" id="msg"></div>
+  <div class="att" id="att"></div>
+</div>
+<script>
+  let pin='',attempts=3,locked=false;
+  document.getElementById('guess').oninput=function(){
+    document.getElementById('vBtn').disabled=!pin||locked||this.value.length!==4;
+  };
+  function genPin(){
+    pin=String(Math.floor(1000+Math.random()*9000));
+    attempts=3;locked=false;
+    document.getElementById('pinDisplay').textContent='????';
+    document.getElementById('msg').textContent='PIN generated! Try to guess it.';
+    document.getElementById('msg').className='msg warn';
+    document.getElementById('att').textContent='Attempts left: 3';
+    document.getElementById('guess').value='';
+    document.getElementById('vBtn').disabled=false;
+    document.getElementById('guess').disabled=false;
+  }
+  function verify(){
+    const g=document.getElementById('guess').value.trim();
+    if(g===pin){
+      document.getElementById('msg').textContent='✅ Correct! PIN Verified!';
+      document.getElementById('msg').className='msg ok';
+      document.getElementById('pinDisplay').textContent=pin;
+      lock();
+    } else {
+      attempts--;
+      document.getElementById('att').textContent=`Attempts left: ${attempts}`;
+      if(attempts===0){
+        document.getElementById('msg').textContent=`❌ Locked! PIN was ${pin}`;
+        document.getElementById('msg').className='msg err';
+        document.getElementById('pinDisplay').textContent=pin;
+        lock();
+      } else {
+        document.getElementById('msg').textContent='❌ Wrong PIN. Try again!';
+        document.getElementById('msg').className='msg err';
+      }
+    }
+    document.getElementById('guess').value='';
+  }
+  function lock(){locked=true;document.getElementById('vBtn').disabled=true;document.getElementById('guess').disabled=true;}
+</script>
+</body>
+</html>
